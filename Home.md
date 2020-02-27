@@ -25,14 +25,14 @@ The tasks of the mean model workflow are
 
 
 ### Population workflow tasks
-The tasks of the population workflow operate on population sets that contain at least a pkml model and a population data CSV file.  The tasks are as follows:
+The tasks of the population workflow operate on simulation sets that contain at least a pkml model and a population data CSV file.  The tasks are as follows:
 * **Primary task 0:** Create demography plots/tables for the population.
 
 * **Primary task 1:** Simulation of the model for a population.  The output of this stage is a CSV file that contains the simulated outputs of the model, over time, for each individual in the population.
   - _Secondary task a_: Create a time profile plot of the outputs of the simulated model for the entire population. 
 
-* **Primary task 2:** Calculation of PK parameters for each simulated model output for each individual in a population.  A CSV file stores the output of this stage.
+* **Primary task 2:** Calculation of PK parameters for each simulated model output for each individual in a population.  A CSV file stores the results of the output of this stage.
   - _Secondary task a_: Create plots and tables based on calculated PK parameters. 
 
-* **Primary task 3:** Sensitivity analysis of the PK parameters of a population. 
+* **Primary task 3:** Sensitivity analysis of the PK parameters of a population.  For each PK parameter and simulation output, the reporting engine will select the individuals from the population that yield PK parameters that lie closest to the 5%. 50% and 95% quantiles (or other user-set quantiles).  A sensitivity analysis will then be conducted on each of the selected individuals.  The sensitivity analysis results for each individual are stored in a separate CSV file.
   - _Secondary task a_: Create plots and tables based on sensitivity analysis. 
