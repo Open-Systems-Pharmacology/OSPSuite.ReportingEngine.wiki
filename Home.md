@@ -47,18 +47,22 @@ To create the _simulation set_, we first create a path to the pkml simulation fi
 `simFilePath1 <- "[PATH TO FILE]/individualPksimSim.pkml"`
 
 We next create a mean model simulation set object and name it "SET1", as follows:
+
 `modelModelSimulationSet1<- MeanModelSet$new(simulationFile = simFilePath1, simulationSetName = "SET1")`
 
 Next, a mean model workflow is initialized:
+
 `meanModelWorkflow1 <- MeanModelWorkflow$new(simulationSets = list(modelModelSimulationSet1))`
 
-The mean model workflow now has active tasks that are ready to be run.  These include a model simulation task, a PK parameter calculation task, and a sensitivity analysis task.  These tasks can be accessed like so:
+The mean model workflow now has active _tasks_ that are ready to be run.  These are R6 classes and include a model simulation task, a PK parameter calculation task, and a sensitivity analysis task.  These tasks can be accessed like so:
 
 `meanModelWorkflow1$meanModelSimulation`
 `meanModelWorkflow1$meanModelPKParameters`
 `meanModelWorkflow1$meanModelSensitivityAnalysis`
 
-By accessing these tasks' properties , they can be activated or inactivated using the `$`  In order to only vary two parameter paths, "Organism|Hematocrit", "Organism|Pancreas|Volume", for the sensitivity analysis, we modify the 
+These tasks can be activated or inactivated using from their properties and methods.  For example, in order to only vary two parameter paths ("Organism|Hematocrit" and "Organism|Pancreas|Volume") in the sensitivity analysis, we use
+
+meanModelWorkflow1 $meanModelSensitivityAnalysis$variableParameterPaths <- c("Organism|Hematocrit", "Organism|Pancreas|Volume")
 
 Finally, we run the workflow as follows:
 meanModelWorkflow1$runWorkflow()
