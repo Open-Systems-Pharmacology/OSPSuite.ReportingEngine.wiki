@@ -8,13 +8,21 @@ Two standard workflows have been implemented:
 * A _mean model workflow_ that performs `tasks` on a single `pkml` "mean model" that contains data for a mean individual,     
 * A _population workflow_ that performs `tasks` on a single `pkml` model for an entire population.  The parameters specific to individuals in a population are stored in a CSV data file, typically output by PKSim.
 
-The `tasks` that can be performed in a workflow consist of three core tasks, each of which can have sub-tasks.
+The `tasks` that can be performed in a workflow consist of three primary tasks, each of which can have secondary tasks based on the results of their respective core task.
 
+
+## Mean model workflow tasks
 The core tasks and sub-tasks of the mean model workflow are
-* **Task 1:** Simulation of the mean individual model. 
-  - Subtask a: Create a mass balance plot for the simulated model.
-  - Subtask b: Create a time profile plot for outputs of the simulated model.
-  - Subtask c: Create an absorption plot for the simulated model.
+* **Primary task 1:** Simulation of the mean individual model. 
+  - _Secondary task a_: Create a mass balance plot for the simulated model.
+  - _Secondary task b_: Create a time profile plot for outputs of the simulated model.
+  - _Secondary task c_: Create an absorption plot for the simulated model.
+
+* **Primary task 2:** Calculation of PK parameters from a mean model simulation (from Task 1)
+  - _Secondary a_: Create plots and tables based on calculated PK parameters. 
+
+* **Primary task 3:** Sensitivity analysis of the PK parameters from a mean model simulation (from Task 1)
+  - _Secondary a_: Create plots and tables based on sensitivity analysis. 
 
       # CORE STAGE 2:  CALCULATE PK PARAMETER
       # 2a - PK parameter Plot
