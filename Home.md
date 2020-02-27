@@ -57,7 +57,9 @@ Next, a mean model workflow is initialized:
 The mean model workflow now has active _tasks_ that are ready to be run.  These are R6 classes and include a model simulation task, a PK parameter calculation task, and a sensitivity analysis task.  These tasks can be accessed like so:
 
 `meanModelWorkflow1$meanModelSimulation`
+
 `meanModelWorkflow1$meanModelPKParameters`
+
 `meanModelWorkflow1$meanModelSensitivityAnalysis`
 
 These tasks can be activated or inactivated using from their properties and methods.  For example, in order to only vary two parameter paths ("Organism|Hematocrit" and "Organism|Pancreas|Volume") in the sensitivity analysis, we use
