@@ -105,7 +105,7 @@ Finally, the workflow is run using
 
 `popWorkflow1$runWorkflow()`
 
-which will create a results folder `Workflow_[DATE]_[TIME]` in the working directory.
+Once the run is complete, the results of the workflow will be saved in the folder `Workflow_[DATE]_[TIME]` in the working directory.
 
 
 
