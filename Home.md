@@ -87,7 +87,7 @@ Next, we create a _simulation set_:
 
 Next, a population workflow is created:
 
-# popWorkflow1 <- PopulationWorkflow$new(simulationSets = list(populationSimulationSet ))
+`popWorkflow1 <- PopulationWorkflow$new(simulationSets = list(populationSimulationSet ))`
 
 The tasks of the population workflow can now be accessed from:
 
