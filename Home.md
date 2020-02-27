@@ -70,4 +70,6 @@ Finally, we run the workflow as follows:
 
 `meanModelWorkflow1$runWorkflow()`
 
+This creates a folder in the working directory entitled `Workflow_[DATE]_[TIME]`, where the results of the workflow are found.
+
 
