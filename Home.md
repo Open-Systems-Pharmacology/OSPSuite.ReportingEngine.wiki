@@ -39,7 +39,7 @@ The tasks of the population workflow operate on simulation sets that contain at 
 
 
 # Getting started
-## Mean model example
+## Mean model workflow example
 In this example, we first create a _simulation set_.  This _simulation set_ is then used to create a _mean model workflow_.  We then modify the workflow to specify what parameters we wish to vary in the sensitivity analysis.  Finally, we run the workflow.
 
 To create the _simulation set_, we first create a path to the pkml simulation file.  A PKsim whole-body model pkml simulation, `individualPksimSim.pkml`, is available in the `ospsuite.reportingengine` `./data` directory.  In `R`, a path to this file is first created:
@@ -62,7 +62,7 @@ The mean model workflow now has active _tasks_ that are ready to be run.  These 
 
 `meanModelWorkflow1$meanModelSensitivityAnalysis`
 
-These tasks can be activated or inactivated using from their properties and methods.  For example, in order to only vary two parameter paths (`"Organism|Hematocrit"` and `"Organism|Pancreas|Volume"`) in the sensitivity analysis, we use
+These tasks can be activated or inactivated using from their properties and methods.  For example, in order to only vary two parameter paths (`"Organism|Hematocrit"` and `"Organism|Pancreas|Volume"`) in the sensitivity analysis, we modify the sensitivity analysis task:
 
 `meanModelWorkflow1 $meanModelSensitivityAnalysis$variableParameterPaths <- c("Organism|Hematocrit", "Organism|Pancreas|Volume")`
 
@@ -71,5 +71,41 @@ Finally, we run the workflow as follows:
 `meanModelWorkflow1$runWorkflow()`
 
 This creates a folder in the working directory entitled `Workflow_[DATE]_[TIME]`, where the results of the workflow are found.
+
+## Population workflow example
+As with the mean model workflow, we create a path to the model file:
+
+`simFilePath1 <- "[PATH TO FILE]/individualPksimSim.pkml"`
+
+Since this is a population workflow, we also need a create a path to the population file.  The population file `popData.csv`, is available in the `ospsuite.reportingengine` `./data` directory:
+ 
+`popFilePath <- "[PATH TO FILE]/popData.csv"`
+ 
+Next, we create a _simulation set_: 
+
+`populationSimulationSet <- PopModelSet$new(simulationFile = simFilePath1, populationFile = popFilePath)`
+
+Next, a population workflow is created:
+
+# popWorkflow1 <- PopulationWorkflow$new(simulationSets = list(populationSimulationSet ))
+
+The tasks of the population workflow can now be accessed from:
+
+`popWorkflow1$populationSimulation`
+
+`popWorkflow1$populationPKParameters`
+
+`popWorkflow1$populationSensitivityAnalysis`
+
+To limit the parameters to be varied in the sensitivity analysis to `"Organism|Hematocrit"` and `"Organism|Pancreas|Volume"`, we modify the sensitivity analysis task using 
+
+`popWorkflow1$populationSensitivityAnalysis$variableParameterPaths <-  c("Organism|Hematocrit","Organism|Pancreas|Volume")`
+
+# ppwf_single_sa$populationSimulation$numberOfCores <- 1
+# ppwf_single_sa$populationSensitivityAnalysis$numberOfCores <- 1
+# ppwf_single_sa$populationSensitivityAnalysis$variableParameterPaths <- c("Organism|Hematocrit","Organism|Pancreas|Volume")
+# ppwf_single_sa$runWorkflow()
+
+
 
 
