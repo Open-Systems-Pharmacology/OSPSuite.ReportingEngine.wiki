@@ -101,10 +101,11 @@ To limit the parameters to be varied in the sensitivity analysis to `"Organism|H
 
 `popWorkflow1$populationSensitivityAnalysis$variableParameterPaths <-  c("Organism|Hematocrit","Organism|Pancreas|Volume")`
 
-# ppwf_single_sa$populationSimulation$numberOfCores <- 1
-# ppwf_single_sa$populationSensitivityAnalysis$numberOfCores <- 1
-# ppwf_single_sa$populationSensitivityAnalysis$variableParameterPaths <- c("Organism|Hematocrit","Organism|Pancreas|Volume")
-# ppwf_single_sa$runWorkflow()
+Finally, the workflow is run using 
+
+`popWorkflow1$runWorkflow()`
+
+which will create a results folder `Workflow_[DATE]_[TIME]` in the working directory.
 
 
 
