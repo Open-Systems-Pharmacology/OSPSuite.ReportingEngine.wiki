@@ -64,9 +64,10 @@ The mean model workflow now has active _tasks_ that are ready to be run.  These 
 
 These tasks can be activated or inactivated using from their properties and methods.  For example, in order to only vary two parameter paths ("Organism|Hematocrit" and "Organism|Pancreas|Volume") in the sensitivity analysis, we use
 
-meanModelWorkflow1 $meanModelSensitivityAnalysis$variableParameterPaths <- c("Organism|Hematocrit", "Organism|Pancreas|Volume")
+`meanModelWorkflow1 $meanModelSensitivityAnalysis$variableParameterPaths <- c("Organism|Hematocrit", "Organism|Pancreas|Volume")`
 
 Finally, we run the workflow as follows:
-meanModelWorkflow1$runWorkflow()
+
+`meanModelWorkflow1$runWorkflow()`
 
 
