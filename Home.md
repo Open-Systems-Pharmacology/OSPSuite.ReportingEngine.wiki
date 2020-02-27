@@ -10,22 +10,15 @@ Two standard workflows have been implemented:
 
 The `tasks` that can be performed in a workflow consist of three primary tasks, each of which can have secondary tasks based on the results of their respective core task.
 
-
-## Mean model workflow tasks
-The core tasks and sub-tasks of the mean model workflow are
-* **Primary task 1:** Simulation of the mean individual model. 
+### Mean model workflow tasks
+The tasks of the mean model workflow are
+* **Primary task 1:** Simulation of the mean model. 
   - _Secondary task a_: Create a mass balance plot for the simulated model.
   - _Secondary task b_: Create a time profile plot for outputs of the simulated model.
   - _Secondary task c_: Create an absorption plot for the simulated model.
 
-* **Primary task 2:** Calculation of PK parameters from a mean model simulation (from Task 1)
-  - _Secondary a_: Create plots and tables based on calculated PK parameters. 
+* **Primary task 2:** Calculation of PK parameters from a mean model simulation (from Task 1).
+  - _Secondary task a_: Create plots and tables based on calculated PK parameters. 
 
-* **Primary task 3:** Sensitivity analysis of the PK parameters from a mean model simulation (from Task 1)
-  - _Secondary a_: Create plots and tables based on sensitivity analysis. 
-
-      # CORE STAGE 2:  CALCULATE PK PARAMETER
-      # 2a - PK parameter Plot
-
-      # CORE STAGE 3:  CALCULATE SENSITIVITY
-      # 3a - Plots and Tables based on sensitivity results
+* **Primary task 3:** Sensitivity analysis of the PK parameters of a mean model.
+  - _Secondary task a_: Create plots and tables based on sensitivity analysis. 
