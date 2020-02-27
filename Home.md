@@ -42,6 +42,16 @@ The tasks of the population workflow operate on simulation sets that contain at 
 ## Mean model example
 The starting point for the mean model workflow is the _simulation set_.  This requires the path to a pkml simulation file.  Observed data can also be added to the simulation set, though this is optional.  
 Two pkml model simulations are available in the `ospsuite.reportingengine` `./data` directory.  In `R`, paths to these files are first created:
- `simFilePath1 <- "[PATH TO FILES]/individualPksimSim.pkml"`
- `simFilePath2 <- "[PATH TO FILES]/simpleMobiEventSim.pkml"`
+
+ `simFilePath1 <- "[PATH TO FILE]/individualPksimSim.pkml"`
+
+ `simFilePath2 <- "[PATH TO FILE]/simpleMobiEventSim.pkml"`
+
+For each of these files, we next create a model set, as follows:
+
+mm1 <- MeanModelSet$new(simulationFile = simFilePath1,simulationSetName = "SET1")
+mm2 <- MeanModelSet$new(simulationFile = simFilePath2,simulationSetName = "SET2")
+mmwf <- MeanModelWorkflow$new(simulationSets = list(mm1, mm2))
+mmwf$runWorkflow()
+
 
