@@ -36,3 +36,9 @@ The tasks of the population workflow operate on simulation sets that contain at 
 
 * **Primary task 3:** Sensitivity analysis of the PK parameters of a population.  For each PK parameter and simulation output, the reporting engine will select the individuals from the population that yield PK parameters that lie closest to the 5%. 50% and 95% quantiles (or other user-set quantiles).  A sensitivity analysis will then be conducted on each of the selected individuals.  The sensitivity analysis results for each individual are stored in a separate CSV file.
   - _Secondary task a_: Create plots and tables based on sensitivity analysis. 
+
+
+# Getting started
+## Mean model example
+The starting point for the mean model workflow is the _simulation set_.  This requires the path to a pkml simulation file.  Observed data can also be added to the simulation set, though this is optional.  
+Two pkml model simulations are available in the `ospsuite.reportingengine` `data` directory.
