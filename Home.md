@@ -40,18 +40,27 @@ The tasks of the population workflow operate on simulation sets that contain at 
 
 # Getting started
 ## Mean model example
-The starting point for the mean model workflow is the _simulation set_.  This requires the path to a pkml simulation file.  Observed data can also be added to the simulation set, though this is optional.  
-Two pkml model simulations are available in the `ospsuite.reportingengine` `./data` directory.  In `R`, paths to these files are first created:
+In this example, we first create a _simulation set_.  This _simulation set_ is then used to create a _mean model workflow_.  We then modify the workflow to specify what parameters we wish to vary in the sensitivity analysis.  Finally, we run the workflow.
 
- `simFilePath1 <- "[PATH TO FILE]/individualPksimSim.pkml"`
+To create the _simulation set_, we first create a path to the pkml simulation file.  A PKsim whole-body model pkml simulation, `individualPksimSim.pkml`, is available in the `ospsuite.reportingengine` `./data` directory.  In `R`, a path to this file is first created:
 
- `simFilePath2 <- "[PATH TO FILE]/simpleMobiEventSim.pkml"`
+`simFilePath1 <- "[PATH TO FILE]/individualPksimSim.pkml"`
 
-For each of these files, we next create a model set, as follows:
+We next create a mean model simulation set object and name it "SET1", as follows:
+`modelModelSimulationSet1<- MeanModelSet$new(simulationFile = simFilePath1, simulationSetName = "SET1")`
 
-mm1 <- MeanModelSet$new(simulationFile = simFilePath1,simulationSetName = "SET1")
-mm2 <- MeanModelSet$new(simulationFile = simFilePath2,simulationSetName = "SET2")
-mmwf <- MeanModelWorkflow$new(simulationSets = list(mm1, mm2))
-mmwf$runWorkflow()
+Next, a mean model workflow is initialized:
+`meanModelWorkflow1 <- MeanModelWorkflow$new(simulationSets = list(modelModelSimulationSet1))`
+
+The mean model workflow now has active tasks that are ready to be run.  These include a model simulation task, a PK parameter calculation task, and a sensitivity analysis task.  These tasks can be accessed like so:
+
+`meanModelWorkflow1$meanModelSimulation`
+`meanModelWorkflow1$meanModelPKParameters`
+`meanModelWorkflow1$meanModelSensitivityAnalysis`
+
+By accessing these tasks' properties , they can be activated or inactivated using the `$`  In order to only vary two parameter paths, "Organism|Hematocrit", "Organism|Pancreas|Volume", for the sensitivity analysis, we modify the 
+
+Finally, we run the workflow as follows:
+meanModelWorkflow1$runWorkflow()
 
 
