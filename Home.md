@@ -5,8 +5,8 @@ Welcome to the OSPSuite.ReportingEngine wiki!
 The core of the reporting engine is the _workflow_.  A _workflow_ is composed of a series of _tasks_, which are units of work that are executed in sequence on (possibly multiple) entities that are called _simulation sets_.  
 
 Two standard workflows have been implemented:
-* A _mean model workflow_ that performs _tasks_ on a _simulation set_ that consists of a _pkml_ simulation, possibly combined with observed data.  
-* A _population workflow_ that performs _tasks_ on a _simulation set_ that consists of a _pkml_ simulation and a population and, optionally, observed data.  The parameters specific to individuals in a population are stored in a CSV file that is in PKSim's population data file format.
+* A _mean model workflow_ that performs _tasks_ on a _simulation set_ that consists of a _pkml simulation_, possibly combined with _observed data_.  
+* A _population workflow_ that performs _tasks_ on a _simulation set_ that consists of a _pkml simulation_ and a _population_ and, optionally, _observed data_.  The parameters specific to individuals in a population are stored in a CSV file that is in PKSim's population data file format.
 
 The _tasks_ that can be performed in a workflow consist of primary tasks.  Each primary task is associated with smaller secondary tasks that are based on the results of their respective primary task.
 
