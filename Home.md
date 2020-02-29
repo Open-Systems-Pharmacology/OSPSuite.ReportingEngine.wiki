@@ -50,11 +50,11 @@ To create the _simulation set_, we first create a path to the pkml simulation fi
 
 We next create a mean model simulation set object and name it "SET1", as follows:
 
-`modelModelSimulationSet1<- MeanModelSet$new(simulationFile = simFilePath1, simulationSetName = "SET1")`
+`meanModelSimulationSet1<- MeanModelSet$new(simulationFile = simFilePath1, simulationSetName = "SET1")`
 
 Next, a mean model workflow is initialized:
 
-`meanModelWorkflow1 <- MeanModelWorkflow$new(simulationSets = list(modelModelSimulationSet1))`
+`meanModelWorkflow1 <- MeanModelWorkflow$new(simulationSets = list(meanModelSimulationSet1))`
 
 The mean model workflow now has active _tasks_ that are ready to be run.  These are R6 classes and include a model simulation task, a PK parameter calculation task, and a sensitivity analysis task.  These tasks can be accessed like so:
 
@@ -64,7 +64,7 @@ The mean model workflow now has active _tasks_ that are ready to be run.  These 
 
 `meanModelWorkflow1$meanModelSensitivityAnalysis`
 
-These tasks can be activated or inactivated using from their properties and methods.  For example, in order to only vary two parameter paths (`"Organism|Hematocrit"` and `"Organism|Pancreas|Volume"`) in the sensitivity analysis, we modify the sensitivity analysis task:
+These tasks can be modified, activated or inactivated from their properties and methods.  For example, in order to only vary two parameter paths (`"Organism|Hematocrit"` and `"Organism|Pancreas|Volume"`) in the sensitivity analysis, we modify the sensitivity analysis task:
 
 `meanModelWorkflow1 $meanModelSensitivityAnalysis$variableParameterPaths <- c("Organism|Hematocrit", "Organism|Pancreas|Volume")`
 
@@ -79,7 +79,7 @@ As with the mean model workflow, we create a path to the model file:
 
 `simFilePath1 <- "[PATH TO FILE]/individualPksimSim.pkml"`
 
-Since this is a population workflow, we also need a create a path to the population file.  The population file `popData.csv`, is available in the `ospsuite.reportingengine` `./data` directory:
+Since this is a population workflow example, we also need to create a path to the population file.  The population file `popData.csv`, is available in the `ospsuite.reportingengine` `./data` directory:
  
 `popFilePath <- "[PATH TO FILE]/popData.csv"`
  
@@ -87,11 +87,11 @@ Next, we create a _simulation set_:
 
 `populationSimulationSet <- PopModelSet$new(simulationFile = simFilePath1, populationFile = popFilePath)`
 
-Next, a population workflow is created:
+Next, a _population workflow_ is created:
 
 `popWorkflow1 <- PopulationWorkflow$new(simulationSets = list(populationSimulationSet ))`
 
-The tasks of the population workflow can now be accessed from:
+The tasks of the _population workflow_ can now be accessed from:
 
 `popWorkflow1$populationSimulation`
 
@@ -108,7 +108,3 @@ Finally, the workflow is run using
 `popWorkflow1$runWorkflow()`
 
 Once the run is complete, the results of the workflow will be saved in the folder `Workflow_[DATE]_[TIME]` in the working directory.
-
-
-
-
